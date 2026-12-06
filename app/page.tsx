@@ -1,101 +1,77 @@
-import Image from "next/image";
+import Link from "next/link";
+import { hotel, rooms, services, restaurant } from "@/data/hotel";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div>
+      <section className="bg-stone-900 text-white">
+        <div className="max-w-6xl mx-auto px-4 py-20 text-center">
+          <p className="text-amber-400 font-bold tracking-widest">DOUALA — NKOLBONG ★ ★</p>
+          <h1 className="text-4xl md:text-6xl font-bold mt-4">{hotel.name}</h1>
+          <p className="text-xl mt-4 text-stone-300">{hotel.tagline}</p>
+          <p className="mt-2 text-stone-300">
+            Chambres confortables à partir de {hotel.nightFrom.toLocaleString("fr-FR")} FCFA la nuit — {hotel.openingHours}
+          </p>
+          <div className="mt-8 flex gap-4 justify-center">
+            <Link href="/reservation" className="bg-amber-500 text-stone-900 font-bold px-6 py-3 rounded">
+              Réserver une chambre
+            </Link>
+            <Link href="/chambres" className="border border-white px-6 py-3 rounded font-bold">
+              Voir les chambres
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 py-14">
+        <h2 className="text-3xl font-bold">Nos chambres</h2>
+        <p className="text-stone-600 mt-2">Check-in : {hotel.checkIn} — Départ : {hotel.checkOut}</p>
+        <div className="grid gap-6 md:grid-cols-3 mt-8">
+          {rooms.map((room) => (
+            <article key={room.id} className="border rounded-lg p-6 shadow-sm">
+              <h3 className="text-xl font-bold">{room.name}</h3>
+              <p className="text-amber-600 font-bold text-2xl mt-2">
+                {room.price.toLocaleString("fr-FR")} FCFA <span className="text-base font-normal text-stone-500">/ nuit</span>
+              </p>
+              <p className="mt-3 text-stone-600">{room.description}</p>
+              <ul className="mt-4 space-y-1 text-sm">
+                {room.features.map((f) => (
+                  <li key={f}>✓ {f}</li>
+                ))}
+              </ul>
+              <Link href="/reservation" className="inline-block mt-5 bg-stone-900 text-white px-4 py-2 rounded font-bold">
+                Réserver
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-amber-50">
+        <div className="max-w-6xl mx-auto px-4 py-14">
+          <h2 className="text-3xl font-bold">{restaurant.name}</h2>
+          <p className="mt-3 text-stone-600">
+            Cuisine camerounaise et africaine : {restaurant.specialties.join(", ")}.
+            Buffet en service libre à {restaurant.buffetPrice.toLocaleString("fr-FR")} FCFA
+            {restaurant.delivery ? ", avec possibilité de livraison." : "."}
+          </p>
+          <Link href="/restaurant" className="inline-block mt-5 font-bold text-amber-700 underline">
+            Découvrir le restaurant →
+          </Link>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 py-14">
+        <h2 className="text-3xl font-bold">Nos services</h2>
+        <ul className="grid gap-3 md:grid-cols-2 mt-6">
+          {services.map((s) => (
+            <li key={s} className="border rounded px-4 py-3">✓ {s}</li>
+          ))}
+        </ul>
+        <p className="mt-8 text-stone-600">
+          {hotel.address} — Tél : {hotel.phone}
+        </p>
+      </section>
     </div>
   );
 }
