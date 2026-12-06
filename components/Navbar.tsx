@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { hotel } from "@/data/hotel";
 
 const links = [
   { href: "/", label: "Accueil" },
@@ -16,9 +15,9 @@ export default function Navbar() {
   return (
     <header className="bg-stone-900 text-white sticky top-0 z-50">
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 py-4">
-        <Link href="/" className="font-bold text-xl tracking-wide">
-          {hotel.name} <span className="text-amber-400">★ ★</span>
-        </Link>
+        <Link href="/" className="flex items-center">
+  <img src="/images/padma-logo.png" alt="PADMA HOTEL" className="h-12 w-auto" />
+</Link>
         <button className="md:hidden text-2xl" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? "✕" : "☰"}
         </button>
