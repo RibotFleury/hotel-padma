@@ -9,6 +9,7 @@ export default function LoungeEvenements() {
         Se détendre, se retrouver, célébrer : le Lounge Prestige et nos soirées vous accueillent
         au cœur de Nkolbong.
       </p>
+      <img src="/images/evenement-veterans.jpg" alt="Le Bal des Vétérans au Padma Lounge" className="w-full h-64 md:h-96 object-cover rounded mt-8" />
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="border rounded-lg p-6 shadow-sm">

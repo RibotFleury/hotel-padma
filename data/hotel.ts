@@ -10,6 +10,7 @@ export const hotel = {
   checkIn: "À partir de 12h",
   checkOut: "Jusqu'à 12h",
   nightFrom: 20000,
+  heroImage: "/images/accueil-hotel.jpg",
 };
 
 export type Room = {
@@ -18,6 +19,7 @@ export type Room = {
   price: number;
   description: string;
   features: string[];
+  image: string;
 };
 
 export const rooms: Room[] = [
@@ -27,6 +29,7 @@ export const rooms: Room[] = [
     price: 15000,
     description: "Le standing Padma accessible, un design épuré pour un repos sans compromis.",
     features: ["Wi-Fi gratuit", "Climatisation", "TV écran plat", "Douche moderne"],
+    image: "/images/chambre-standard.jpg",
   },
   {
     id: "vip",
@@ -34,6 +37,7 @@ export const rooms: Room[] = [
     price: 20000,
     description: "Plus de confort, avec le service de chambre et l'eau chaude.",
     features: ["Service de chambre", "Wi-Fi gratuit", "Douche moderne", "Eau chaude", "Climatisation"],
+    image: "/images/chambre-vip.jpg",
   },
   {
     id: "premium",
@@ -41,6 +45,7 @@ export const rooms: Room[] = [
     price: 25000,
     description: "Le parfait compromis entre affaires et détente, pour 2 adultes.",
     features: ["Lit king size", "Canapé", "Mini-réfrigérateur", "Bouilloire", "Bureau", "Wi-Fi haut débit", "Climatisation 24h/24"],
+    image: "/images/chambre-premium.jpg",
   },
 ];
 

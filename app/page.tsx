@@ -5,6 +5,7 @@ export default function Home() {
   return (
     <div>
       <section className="bg-stone-900 text-white">
+        <img src={hotel.heroImage} alt="PADMA HOTEL, Douala" className="w-full h-64 md:h-96 object-cover" />
         <div className="max-w-6xl mx-auto px-4 py-20 text-center">
           <p className="text-amber-400 font-bold tracking-widest">DOUALA — NKOLBONG ★ ★</p>
           <h1 className="text-4xl md:text-6xl font-bold mt-4">{hotel.name}</h1>
@@ -29,6 +30,7 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-3 mt-8">
           {rooms.map((room) => (
             <article key={room.id} className="border rounded-lg p-6 shadow-sm">
+              <img src={room.image} alt={room.name} className="w-full h-48 object-cover rounded mb-4" />
               <h3 className="text-xl font-bold">{room.name}</h3>
               <p className="text-amber-600 font-bold text-2xl mt-2">
                 {room.price.toLocaleString("fr-FR")} FCFA <span className="text-base font-normal text-stone-500">/ nuit</span>
@@ -63,6 +65,7 @@ export default function Home() {
 
       <section className="max-w-6xl mx-auto px-4 py-14">
         <h2 className="text-3xl font-bold">Nos services</h2>
+        <img src="/images/accueil-apercu.jpg" alt="L'hôtel, le lounge et les chambres" className="w-full object-contain rounded mb-8 bg-stone-900" />
         <ul className="grid gap-3 md:grid-cols-2 mt-6">
           {services.map((s) => (
             <li key={s} className="border rounded px-4 py-3">✓ {s}</li>

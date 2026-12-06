@@ -9,10 +9,14 @@ export default function Chambres() {
         Des chambres confortables à partir de {hotel.nightFrom.toLocaleString("fr-FR")} FCFA la nuit.
         Check-in : {hotel.checkIn} — Départ : {hotel.checkOut}. Service en chambre 24h/24.
       </p>
+      <video controls className="w-full rounded mt-8" src="/videos/video-chambre.mp4">
+  Votre navigateur ne peut pas lire cette vidéo.
+</video>
 
       <div className="grid gap-6 md:grid-cols-3 mt-10">
         {rooms.map((room) => (
           <article key={room.id} className="border rounded-lg p-6 shadow-sm flex flex-col">
+            <img src={room.image} alt={room.name} className="w-full h-48 object-cover rounded mb-4" />
             <h2 className="text-2xl font-bold">{room.name}</h2>
             <p className="text-amber-600 font-bold text-3xl mt-2">
               {room.price.toLocaleString("fr-FR")} FCFA

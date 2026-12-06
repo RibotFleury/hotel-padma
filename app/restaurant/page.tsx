@@ -9,6 +9,12 @@ export default function Restaurant() {
         Cuisine camerounaise, africaine et internationale, servie sur place ou en livraison.
         Ouvert 24h/24, 7j/7.
       </p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+  <img src="/images/restaurant-salle.jpg" alt="La salle du restaurant" className="w-full h-40 object-cover rounded" />
+  <img src="/images/restaurant-plats.jpg" alt="Nos spécialités" className="w-full h-40 object-cover rounded" />
+  <img src="/images/restaurant-buffet.jpg" alt="Le buffet" className="w-full h-40 object-cover rounded" />
+  <img src="/images/restaurant-famille.jpg" alt="Repas en famille" className="w-full h-40 object-cover rounded" />
+</div>
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="border rounded-lg p-6 shadow-sm">
