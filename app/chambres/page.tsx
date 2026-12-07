@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { hotel, rooms } from "@/data/hotel";
+import RoomCarousel from "@/components/RoomCarousel";
 
 export default function Chambres() {
   return (
@@ -9,14 +10,18 @@ export default function Chambres() {
         Des chambres confortables à partir de {hotel.nightFrom.toLocaleString("fr-FR")} FCFA la nuit.
         Check-in : {hotel.checkIn} — Départ : {hotel.checkOut}. Service en chambre 24h/24.
       </p>
-      <video controls className="w-full rounded mt-8" src="/videos/video-chambre.mp4">
+      <video controls className="w-full rounded mt-8" src="/videos/video-chambres.mp4">
   Votre navigateur ne peut pas lire cette vidéo.
 </video>
+<p className="mt-3 text-stone-600">
+  Bon à savoir : réduction en cas de long séjour, et accès par carte magnétique.
+  Renseignez-vous à la réception au {hotel.phone}.
+</p>
 
       <div className="grid gap-6 md:grid-cols-3 mt-10">
         {rooms.map((room) => (
           <article key={room.id} className="border rounded-lg p-6 shadow-sm flex flex-col">
-            <img src={room.image} alt={room.name} className="w-full h-48 object-cover rounded mb-4" />
+            <RoomCarousel images={room.images} name={room.name} />
             <h2 className="text-2xl font-bold">{room.name}</h2>
             <p className="text-amber-600 font-bold text-3xl mt-2">
               {room.price.toLocaleString("fr-FR")} FCFA

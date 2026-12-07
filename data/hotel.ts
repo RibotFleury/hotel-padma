@@ -3,9 +3,11 @@ export const hotel = {
   stars: 2,
   tagline: "Votre confort, notre priorité.",
   address: "En face de Santa Lucia, Nkolbong, Douala, Cameroun",
+  latitude: 4.0187193,
+  longitude: 9.7960595,
   phone: "+237 672 99 51 87",
-  phones: ["+237 233 37 48 46", "+237 672 99 51 87", "+237 657 66 51 82"],
-  whatsappDev: "+15147545622",
+  phones: ["+237 233 37 48 46", "+237 693 56 31 81"],
+  whatsappDev: "237672995187",
   openingHours: "Ouvert 24h/24, 7j/7",
   checkIn: "À partir de 12h",
   checkOut: "Jusqu'à 12h",
@@ -19,7 +21,7 @@ export type Room = {
   price: number;
   description: string;
   features: string[];
-  image: string;
+  images: string[];
 };
 
 export const rooms: Room[] = [
@@ -29,7 +31,7 @@ export const rooms: Room[] = [
     price: 15000,
     description: "Le standing Padma accessible, un design épuré pour un repos sans compromis.",
     features: ["Wi-Fi gratuit", "Climatisation", "TV écran plat", "Douche moderne"],
-    image: "/images/chambre-standard.jpg",
+    images: ["/images/chambre-standard-1.jpg", "/images/chambre-standard-2.jpg", "/images/chambre-standard-3.jpg"],
   },
   {
     id: "vip",
@@ -37,7 +39,7 @@ export const rooms: Room[] = [
     price: 20000,
     description: "Plus de confort, avec le service de chambre et l'eau chaude.",
     features: ["Service de chambre", "Wi-Fi gratuit", "Douche moderne", "Eau chaude", "Climatisation"],
-    image: "/images/chambre-vip.jpg",
+    images: ["/images/chambre-vip-1.jpg", "/images/chambre-vip-2.jpg", "/images/chambre-vip-3.jpg"],
   },
   {
     id: "premium",
@@ -45,7 +47,7 @@ export const rooms: Room[] = [
     price: 25000,
     description: "Le parfait compromis entre affaires et détente, pour 2 adultes.",
     features: ["Lit king size", "Canapé", "Mini-réfrigérateur", "Bouilloire", "Bureau", "Wi-Fi haut débit", "Climatisation 24h/24"],
-    image: "/images/chambre-premium.jpg",
+    images: ["/images/chambre-premium-1.jpg", "/images/chambre-premium-2.jpg", "/images/chambre-premium-3.jpg"],
   },
 ];
 
